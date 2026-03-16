@@ -249,7 +249,7 @@
     </div>
 
     <!-- Sharing Section -->
-    <div class="container share-section">
+    <div class="containers share-section">
       <h4>Like this tool? Share it with friends</h4>
       <button id="shareBtn" class="share-main-btn">Share This Tool</button>
       <div class="d-flex share-direct mt-2" id="shareOptions">
@@ -282,7 +282,7 @@
           shareOptions.style.display === "flex" ? "none" : "flex";
       });
 
-      const pageUrl = window.location.href;
+      const pageUrl = 'http://alniaztools.surge.sh/';
       document.getElementById("whatsappShare").href =
         "https://wa.me/?text=" + encodeURIComponent(pageUrl);
       document.getElementById("facebookShare").href =
