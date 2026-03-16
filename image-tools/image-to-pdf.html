@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image to PDF - Alniaz Tools</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Image to PDF - Alniaz Tools" />
+    <meta
+      property="og:description"
+      content="Convert images into high-quality PDF files with ease and flexibility!"
+    />
+    <meta
+      property="og:image"
+      content="https://yourdomain.com/images/share-preview.png"
+    />
+    <meta
+      property="og:url"
+      content="https://yourdomain.com/image-tools/image-to-pdf.html"
+    />
+    <meta property="og:type" content="website" />
+
+    <style>
+      body {
+        margin-top: 120px;
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: "Roboto", sans-serif;
+      }
+      header.header {
+        background-color: #1e1e1e;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 40px;
+      }
+      header h1 {
+        color: #bb86fc;
+        margin: 0;
+      }
+      header p {
+        color: #03dac6;
+        margin: 0;
+        font-size: 1rem;
+      }
+      .tool-section {
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .tool-section h2 {
+        color: #03dac6;
+        margin-bottom: 15px;
+      }
+      .tool-section p {
+        margin-bottom: 20px;
+        font-size: 1rem;
+      }
+      .upload-area {
+        border: 2px dashed #bb86fc;
+        border-radius: 12px;
+        padding: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+      }
+      .upload-area.dragover {
+        background-color: rgba(187, 134, 252, 0.1);
+      }
+      .preview-container {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .preview-container .preview-item {
+        position: relative;
+      }
+      .preview-container img {
+        max-width: 150px;
+        border-radius: 8px;
+      }
+      .remove-btn {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #ff5555;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .options {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      select.form-select {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+        border: 1px solid #bb86fc;
+      }
+      .progress-container {
+        display: none;
+        margin-top: 15px;
+      }
+      .progress {
+        height: 20px;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <h1>Alniaz Tools</h1>
+      <p>Image Tools - Convert Images to PDF</p>
+    </header>
+
+    <!-- Image to PDF Tool Section -->
+    <div class="container tool-section">
+      <h2>Image to PDF Converter</h2>
+      <p>
+        Drag and drop your images or select files to convert into a single
+        high-quality PDF.
+      </p>
+
+      <!-- Upload Area -->
+      <div id="uploadArea" class="upload-area">
+        <i class="bi bi-cloud-arrow-up fs-2 mb-2"></i>
+        <p>Click or Drag & Drop Images Here</p>
+        <p>or</p>
+        <input type="file" id="imageFiles" accept="image/*" multiple hidden />
+        <button
+          onclick="document.getElementById('imageInput').click()"
+          class="btn btn-primary"
+        >
+          Select Images
+        </button>
+        <!-- Preview Section -->
+        <div class="preview-container" id="previewContainer"></div>
+      </div>
+
+      <!-- Options -->
+      <div class="options">
+        <div>
+          <label>PDF Page Size:</label>
+          <select id="pdfPageSize" class="form-select w-auto d-inline-block">
+            <option value="A4" selected>A4</option>
+            <option value="Letter">Letter</option>
+            <option value="A3">A3</option>
+          </select>
+        </div>
+        <div>
+          <label>PDF Orientation:</label>
+          <select id="pdfOrientation" class="form-select w-auto d-inline-block">
+            <option value="portrait" selected>Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="convertBtn">Convert to PDF</button>
+
+      <!-- Progress -->
+      <div class="progress-container">
+        <div class="progress">
+          <div class="progress-bar bg-purple" style="width: 0%"></div>
+        </div>
+        <p id="progressText" class="mt-1"></p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/image-to-pdf.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+/* ================== BODY ================== */
+body {
+  margin-top: 120px;
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: "Roboto", sans-serif;
+}
+
+/* ================== HEADER ================== */
+header.header {
+  background-color: #1e1e1e;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  color: #bb86fc;
+  font-weight: 900;
+  font-size: 2.2rem;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+header p {
+  color: #03dac6;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ================== SECTION HEADINGS ================== */
+.section h2 {
+  color: #03dac6;
+  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: 0.5rem;
+  text-align: center;
+}
+
+/* ================== TOOLS CARDS ================== */
+.section .card,
+.tool-card {
+  background-color: rgba(161, 161, 161, 0.05); /* Slight transparent gray */
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border 0.3s;
+  cursor: pointer;
+}
+
+.section .card:hover,
+.tool-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(187, 134, 252, 0.6);
+  border: 1px solid #bb86fc;
+}
+
+/* ================== CARD TITLE & TEXT ================== */
+.card-title {
+  color: #bb86fc;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.card-text {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+}
+
+/* ================== ANCHORS ================== */
+a.text-decoration-none {
+  text-decoration: none;
+}
+
+/* ================== SECTION BACKGROUNDS ================== */
+.image-tools {
+  background-color: #1f1b24;
+}
+
+.text-tools {
+  background-color: #1b1f24;
+}
+
+.developer-tools {
+  background-color: #241f2b;
+}
+
+.utility-tools {
+  background-color: #1f241f;
+}
+
+/* ================== BUTTONS ================== */
+.btn-primary {
+  background: linear-gradient(90deg, #bb86fc, #8a3ffc);
+  border: none;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #bb86fc;
+}
+
+.btn-secondary {
+  background: linear-gradient(90deg, #03dac6, #00bfa5);
+  border: none;
+  color: #121212;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #03dac6;
+}
+
+/* ================== PRE ELEMENTS ================== */
+pre {
+  background-color: #2c2c2c;
+  color: #e0e0e0;
+  border-radius: 8px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+/* ================== FOOTER ================== */
+footer.footer {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #2c2c2c;
+  margin-top: 50px;
+}
+
+footer.footer p {
+  margin: 4px 0;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (min-width: 768px) {
+  .section.row > .col-md-6:nth-child(odd) {
+    margin-right: 0;
+  }
+}
+
+/* ================== SHARE SECTION ================== */
+.share-section {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.share-section h4 {
+  color: #03dac6;
+  margin-bottom: 15px;
+}
+
+.share-main-btn {
+  background: linear-gradient(90deg, #bb86fc, #8a3ffc);
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.share-main-btn:hover {
+  box-shadow: 0 0 10px #bb86fc;
+}
+
+.share-direct {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.share-direct a,
+.share-direct button {
+  background: #1a1a1a;
+  color: #03dac6;
+  border: 1px solid #03dac6;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.share-direct a:hover,
+.share-direct button:hover {
+  background: #03dac6;
+  color: #121212;
+}
+
+/* ================== FEATURED TOOL ================== */
+.featured-tool {
+  background: #1a1a1a;
+  border-radius: 15px;
+  padding: 40px;
+  margin-bottom: 40px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(187, 134, 252, 0.4);
+}
+
+.featured-tool h2 {
+  color: #bb86fc;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.featured-tool p {
+  color: #03dac6;
+  margin-bottom: 20px;
+}
+
+.popular-label {
+  color: #03dac6;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.featured-tool .btn {
+  font-size: 16px;
+  padding: 10px 25px;
+}
+
+.upload-area {
+  border: 2px dashed #03dac6;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  background: #1a1a1a;
+}
+
+#previewContainer {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+#previewContainer img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #444;
+}

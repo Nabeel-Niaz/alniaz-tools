@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utility Tools - Alniaz Tools</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <style>
+      /* ===== BODY ===== */
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: "Roboto", sans-serif;
+        margin: 0;
+      }
+
+      /* ===== TOOL CARDS ===== */
+      .tool-card {
+        background-color: #1f1f1f;
+        border-radius: 12px;
+        padding: 25px;
+        transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+        border: 1px solid #2c2c2c;
+        text-align: center;
+      }
+      .tool-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(187, 134, 252, 0.5);
+        border: 1px solid #bb86fc;
+      }
+      .tool-card h5 {
+        color: #bb86fc;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+      .tool-card p {
+        color: #c0c0c0;
+        font-size: 0.95rem;
+      }
+
+      /* ===== BUTTONS ===== */
+      .btn-primary {
+        background: linear-gradient(90deg, #bb86fc, #8a3ffc);
+        border: none;
+        color: #fff;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 15px #bb86fc;
+      }
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 12px #03dac6;
+      }
+
+      /* ===== CONTAINER ===== */
+      .container-tools {
+        margin-top: 140px;
+        padding-bottom: 80px;
+      }
+
+      /* ===== SHARING SECTION ===== */
+      .share-section {
+        text-align: center;
+        margin: 50px 0;
+      }
+      .share-section h4 {
+        color: #03dac6;
+        margin-bottom: 15px;
+      }
+      .share-direct {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .share-direct a,
+      .share-direct button {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+        border: 1px solid #2c2c2c;
+        padding: 8px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .share-direct a:hover,
+      .share-direct button:hover {
+        background-color: #bb86fc;
+        color: #121212;
+        border: 1px solid #bb86fc;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+    <script>
+      fetch("/components/header.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("header-placeholder").innerHTML = data;
+        });
+    </script>
+
+    <!-- Tools Container -->
+    <div class="container container-tools">
+      <h2 class="text-center mb-5" style="color: #03dac6">
+        Daily Utility Tools
+      </h2>
+      <div class="row g-4">
+        <!-- QR Code Generator -->
+        <div class="col-md-6">
+          <div class="tool-card">
+            <h5>QR Code Generator</h5>
+            <input
+              type="text"
+              id="qrInput"
+              class="form-control mb-2"
+              placeholder="Enter text or URL"
+            />
+            <button class="btn btn-primary" onclick="generateQR()">
+              Generate QR
+            </button>
+            <div id="qrResult" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Password Generator -->
+        <div class="col-md-6">
+          <div class="tool-card">
+            <h5>Password Generator</h5>
+            <input
+              type="number"
+              id="passLength"
+              class="form-control mb-2"
+              placeholder="Password length"
+            />
+            <button class="btn btn-primary" onclick="generatePassword()">
+              Generate Password
+            </button>
+            <div id="passResult" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Age Calculator -->
+        <div class="col-md-6">
+          <div class="tool-card">
+            <h5>Age Calculator</h5>
+            <input type="date" id="birthDate" class="form-control mb-2" />
+            <button class="btn btn-primary" onclick="calculateAge()">
+              Calculate Age
+            </button>
+            <div id="ageResult" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Text to Uppercase -->
+        <div class="col-md-6">
+          <div class="tool-card">
+            <h5>Text to Uppercase</h5>
+            <textarea
+              id="upperInput"
+              class="form-control mb-2"
+              rows="3"
+              placeholder="Enter text"
+            ></textarea>
+            <button class="btn btn-primary" onclick="toUpperCaseText()">
+              Convert
+            </button>
+            <div id="upperResult" class="mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Random Number Generator -->
+        <div class="col-md-6">
+          <div class="tool-card">
+            <h5>Random Number Generator</h5>
+            <input
+              type="number"
+              id="randMin"
+              class="form-control mb-2"
+              placeholder="Min value"
+            />
+            <input
+              type="number"
+              id="randMax"
+              class="form-control mb-2"
+              placeholder="Max value"
+            />
+            <button class="btn btn-primary" onclick="generateRandom()">
+              Generate Number
+            </button>
+            <div id="randResult" class="mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sharing Section -->
+    <div class="share-section">
+      <h4>Like this tool? Share it with friends</h4>
+      <button id="shareBtn" class="share-main-btn">Share This Tool</button>
+      <div class="share-direct">
+        <a id="whatsappShare" target="_blank">WhatsApp</a>
+        <a id="facebookShare" target="_blank">Facebook</a>
+        <a id="twitterShare" target="_blank">Twitter</a>
+        <button id="copyLink">Copy Link</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    <script>
+      fetch("../components/footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          document.getElementById("footer-placeholder").innerHTML = data;
+        });
+    </script>
+
+    <!-- JS Scripts -->
+    <script src="../js/script.js"></script>
+    <script>
+      function generateQR() {
+        const text = document.getElementById("qrInput").value;
+        const result = document.getElementById("qrResult");
+        if (!text) {
+          alert("Enter text or URL!");
+          return;
+        }
+        result.innerHTML = `<p>QR generated for: ${text}</p>`;
+      }
+
+      function generatePassword() {
+        const length = parseInt(document.getElementById("passLength").value);
+        const result = document.getElementById("passResult");
+        if (!length || length <= 0) {
+          alert("Enter valid length!");
+          return;
+        }
+        const chars =
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+        let pass = "";
+        for (let i = 0; i < length; i++) {
+          pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        result.innerHTML = `<p>${pass}</p>`;
+      }
+
+      function calculateAge() {
+        const birth = document.getElementById("birthDate").value;
+        const result = document.getElementById("ageResult");
+        if (!birth) {
+          alert("Select your birth date!");
+          return;
+        }
+        const birthDate = new Date(birth);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+        result.innerHTML = `<p>Age: ${age} years</p>`;
+      }
+
+      function generateRandom() {
+        const min = parseInt(document.getElementById("randMin").value);
+        const max = parseInt(document.getElementById("randMax").value);
+        const result = document.getElementById("randResult");
+        if (isNaN(min) || isNaN(max) || min >= max) {
+          alert("Enter valid min and max!");
+          return;
+        }
+        const rand = Math.floor(Math.random() * (max - min + 1)) + min;
+        result.innerHTML = `<p>Random Number: ${rand}</p>`;
+      }
+
+      function toUpperCaseText() {
+        const text = document.getElementById("upperInput").value;
+        const result = document.getElementById("upperResult");
+        if (!text) {
+          alert("Enter text!");
+          return;
+        }
+        result.innerHTML = `<p>${text.toUpperCase()}</p>`;
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

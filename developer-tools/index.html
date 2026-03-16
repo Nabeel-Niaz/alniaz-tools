@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Tools - Alniaz Tools</title>
+        <link rel="icon" type="image/png" href="../images/favicon.png">
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <style>
+      /* ================== BODY ================== */
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+        font-family: "Roboto", sans-serif;
+        margin: 0;
+      }
+
+      /* ================== CARD STYLE ================== */
+      .tool-card {
+        background-color: #1f1f1f;
+        border-radius: 12px;
+        padding: 25px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border 0.3s;
+        border: 1px solid #2c2c2c;
+      }
+      .tool-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(187, 134, 252, 0.5);
+        border: 1px solid #bb86fc;
+      }
+      .tool-card h5 {
+        color: #bb86fc;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+      .tool-card p,
+      .tool-card div,
+      .tool-card pre {
+        color: #c0c0c0;
+        font-size: 0.95rem;
+      }
+
+      /* ================== BUTTONS ================== */
+      .btn-primary {
+        background: linear-gradient(90deg, #bb86fc, #8a3ffc);
+        border: none;
+        color: #fff;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 15px #bb86fc;
+      }
+      .btn-secondary {
+        background: linear-gradient(90deg, #03dac6, #00bfa5);
+        border: none;
+        color: #121212;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 15px #03dac6;
+      }
+
+      /* ================== CONTAINER ================== */
+      .container-tools {
+        margin-top: 120px;
+        padding-bottom: 80px;
+      }
+      pre {
+        background-color: #2c2c2c;
+        color: #e0e0e0;
+        border-radius: 8px;
+        padding: 10px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div id="header-placeholder"></div>
+    <script>
+      fetch("/components/header.html")
+        .then((res) => res.text())
+        .then(
+          (data) =>
+            (document.getElementById("header-placeholder").innerHTML = data),
+        );
+    </script>
+
+   <!-- ...head section unchanged... -->
+
+<!-- Tools Container -->
+<div class="container container-tools">
+  <h2 class="text-center mb-5" style="color: #03dac6">Developer Tools</h2>
+  <div class="row g-4">
+    <!-- JSON Formatter -->
+    <div class="col-md-6">
+      <div class="tool-card">
+        <h5>JSON Formatter</h5>
+        <textarea id="jsonInput" class="form-control mb-2" rows="6" placeholder="Enter JSON here"></textarea>
+        <button class="btn btn-primary" onclick="formatJSON()">Format JSON</button>
+        <pre id="jsonResult" class="mt-2"></pre>
+      </div>
+    </div>
+
+    <!-- Base64 Encoder -->
+    <div class="col-md-6">
+      <div class="tool-card">
+        <h5>Base64 Encoder</h5>
+        <textarea id="base64Input" class="form-control mb-2" rows="4" placeholder="Enter text to encode"></textarea>
+        <button class="btn btn-primary" onclick="encodeBase64()">Encode</button>
+        <pre id="base64Result" class="mt-2"></pre>
+      </div>
+    </div>
+
+    <!-- Base64 Decoder -->
+    <div class="col-md-6">
+      <div class="tool-card">
+        <h5>Base64 Decoder</h5>
+        <textarea id="base64DecodeInput" class="form-control mb-2" rows="4" placeholder="Enter Base64 to decode"></textarea>
+        <button class="btn btn-primary" onclick="decodeBase64()">Decode</button>
+        <pre id="base64DecodeResult" class="mt-2"></pre>
+      </div>
+    </div>
+
+    <!-- Minify CSS/JS -->
+    <div class="col-md-6">
+      <div class="tool-card">
+        <h5>Minify CSS/JS</h5>
+        <textarea id="minifyInput" class="form-control mb-2" rows="4" placeholder="Paste CSS/JS code"></textarea>
+        <button class="btn btn-primary" onclick="minifyCode()">Minify</button>
+        <pre id="minifyResult" class="mt-2"></pre>
+      </div>
+    </div>
+
+    <!-- URL Encoder/Decoder -->
+    <div class="col-md-6">
+      <div class="tool-card">
+        <h5>URL Encoder/Decoder</h5>
+        <textarea id="urlInput" class="form-control mb-2" rows="4" placeholder="Enter URL or text"></textarea>
+        <div class="d-flex gap-2 mb-2">
+          <button class="btn btn-primary" onclick="encodeURL()">Encode</button>
+          <button class="btn btn-secondary" onclick="decodeURL()">Decode</button>
+        </div>
+        <pre id="urlResult" class="mt-2"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS Scripts (keep only one) -->
+<script src="../javascript/script.js"></script>
+<script>
+function formatJSON() {
+  const input = document.getElementById("jsonInput").value;
+  const result = document.getElementById("jsonResult");
+  try {
+    const obj = JSON.parse(input);
+    result.textContent = JSON.stringify(obj, null, 4);
+  } catch (e) {
+    result.textContent = "Invalid JSON!";
+  }
+}
+
+function encodeBase64() {
+  const input = document.getElementById("base64Input").value;
+  const result = document.getElementById("base64Result");
+  if (!input) { alert("Enter text!"); return; }
+  result.textContent = btoa(input);
+}
+
+function decodeBase64() {
+  const input = document.getElementById("base64DecodeInput").value;
+  const result = document.getElementById("base64DecodeResult");
+  if (!input) { alert("Enter Base64!"); return; }
+  try { result.textContent = atob(input); } 
+  catch (e) { result.textContent = "Invalid Base64!"; }
+}
+
+function minifyCode() {
+  const input = document.getElementById("minifyInput").value;
+  const result = document.getElementById("minifyResult");
+  if (!input) { alert("Paste code!"); return; }
+  result.textContent = input.replace(/\s+/g, " ").trim();
+}
+
+function encodeURL() {
+  const input = document.getElementById("urlInput").value;
+  const result = document.getElementById("urlResult");
+  if (!input) { alert("Enter URL/text!"); return; }
+  result.textContent = encodeURIComponent(input);
+}
+
+function decodeURL() {
+  const input = document.getElementById("urlInput").value;
+  const result = document.getElementById("urlResult");
+  if (!input) { alert("Enter URL/text!"); return; }
+  try { result.textContent = decodeURIComponent(input); } 
+  catch(e){ result.textContent = "Invalid URL encoding!"; }
+}
+</script>
+    <!-- sharing Section  -->
+    <div class="share-section">
+      <h4>Like this tool? Share it with friends</h4>
+
+      <button id="shareBtn" class="share-main-btn">Share This Tool</button>
+
+      <div class="share-direct">
+        <a id="whatsappShare" target="_blank">WhatsApp</a>
+
+        <a id="facebookShare" target="_blank">Facebook</a>
+
+        <a id="twitterShare" target="_blank">Twitter</a>
+
+        <button id="copyLink">Copy Link</button>
+      </div>
+    </div>
+     <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    <script>
+      fetch("../components/footer.html")
+        .then((res) => res.text())
+        .then(
+          (data) =>
+            (document.getElementById("footer-placeholder").innerHTML = data),
+        );
+    </script>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

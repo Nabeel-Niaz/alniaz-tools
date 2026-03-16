@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alniaz Tools</title>
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Alniaz Tools - Free Online Tools" />
+    <meta
+      property="og:description"
+      content="Free online tools for images, text, developers, and daily utilities."
+    />
+    <meta
+      property="og:image"
+      content="https://yourdomain.com/images/share-preview.png"
+    />
+    <meta property="og:url" content="https://yourdomain.com" />
+    <meta property="og:type" content="website" />
+
+    <style>
+      /* Header Fixed */
+      header.header {
+        background-color: #1e1e1e;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 40px;
+      }
+
+      header .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        color: #bb86fc;
+        font-weight: 900;
+        font-size: 2rem;
+        margin: 0;
+      }
+
+      header p {
+        color: #03dac6;
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      /* Desktop buttons */
+      header .desktop-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Mobile menu toggle */
+      header .mobile-toggle {
+        display: none;
+      }
+
+      /* Space Below Header */
+      body {
+        margin-top: 140px;
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+
+      /* Section cards */
+      .section .card {
+        background-color: #1a1a1a;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+      }
+      .section .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(187, 134, 252, 0.6);
+        border: 1px solid #bb86fc;
+      }
+      .card-title {
+        color: #bb86fc;
+        font-weight: 600;
+      }
+      .card-text {
+        color: #e0e0e0;
+        font-size: 0.95rem;
+      }
+
+      /* Featured Tool */
+      .featured-tool {
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      .popular-label {
+        color: #03dac6;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      /* Sharing Section */
+      .share-section {
+        margin: 60px 0;
+        text-align: center;
+      }
+      .share-section h4 {
+        margin-bottom: 15px;
+        color: #bb86fc;
+      }
+      .share-main-btn {
+        background-color: #03dac6;
+        color: #121212;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .share-direct {
+        display: none;
+        margin-top: 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .share-direct a,
+      .share-direct button {
+        background-color: #1a1a1a;
+        color: #03dac6;
+        border: 1px solid #03dac6;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+      }
+
+      /* Responsive Header */
+      @media (max-width: 767px) {
+        header .desktop-buttons {
+          display: none;
+        }
+        header .mobile-toggle {
+          display: block;
+          background: none;
+          border: none;
+          color: #03dac6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header container-fluid">
+      <div class="header-top">
+        <div>
+          <h1>Alniaz Tools</h1>
+          <p>Free Online Tools for Everyone</p>
+        </div>
+        <div class="desktop-buttons">
+          <a href="about.html" class="btn btn-secondary">About</a>
+          <a href="contact.html" class="btn btn-secondary">Contact</a>
+        </div>
+        <button
+          class="mobile-toggle d-md-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mobileMenu"
+        >
+          <i class="bi bi-list fs-3"></i>
+        </button>
+      </div>
+      <div class="collapse mt-2" id="mobileMenu">
+        <div class="d-flex flex-column gap-2">
+          <a href="about.html" class="btn btn-secondary w-100">About</a>
+          <a href="contact.html" class="btn btn-secondary w-100">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Tool Section -->
+    <div class="container featured-tool">
+      <p class="popular-label">Most Popular Tool</p>
+      <h2>Image to PDF Converter</h2>
+      <p>Convert your images into high-quality PDF files instantly!</p>
+      <a href="image-tools/image-to-pdf.html" class="btn btn-primary"
+        >Use Image to PDF Tool</a
+      >
+    </div>
+
+    <!-- Other Tools Section -->
+    <div class="container section py-5">
+      <div class="row g-4">
+        <!-- Image Tools -->
+        <div class="col-md-6">
+          <a href="image-tools/index.html" class="text-decoration-none">
+            <div class="card h-100">
+              <i class="bi bi-image fs-1 mb-3"></i>
+              <h3 class="card-title">Image Tools</h3>
+              <p class="card-text">Compress, Convert, Resize Images & More</p>
+            </div>
+          </a>
+        </div>
+        <!-- Text Tools -->
+        <div class="col-md-6">
+          <a href="text-tools/index.html" class="text-decoration-none">
+            <div class="card h-100">
+              <i class="bi bi-fonts fs-1 mb-3"></i>
+              <h3 class="card-title">Text Tools</h3>
+              <p class="card-text">Grammar, Word Count, Text Reverser & More</p>
+            </div>
+          </a>
+        </div>
+        <!-- Developer Tools -->
+        <div class="col-md-6">
+          <a href="developer-tools/index.html" class="text-decoration-none">
+            <div class="card h-100">
+              <i class="bi bi-code-slash fs-1 mb-3"></i>
+              <h3 class="card-title">Developer Tools</h3>
+              <p class="card-text">
+                JSON Formatter, Base64, Minify Code & More
+              </p>
+            </div>
+          </a>
+        </div>
+        <!-- Utility Tools -->
+        <div class="col-md-6">
+          <a href="utility-tools/index.html" class="text-decoration-none">
+            <div class="card h-100">
+              <i class="bi bi-tools fs-1 mb-3"></i>
+              <h3 class="card-title">Daily Utility Tools</h3>
+              <p class="card-text">
+                QR Code, Password Generator, Age Calculator & More
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sharing Section -->
+    <div class="container share-section">
+      <h4>Like this tool? Share it with friends</h4>
+      <button id="shareBtn" class="share-main-btn">Share This Tool</button>
+      <div class="d-flex share-direct mt-2" id="shareOptions">
+        <a
+          id="whatsappShare"
+          href="#"
+          target="_blank"
+          >WhatsApp</a
+        >
+        <a id="facebookShare" href="#" target="_blank">Facebook</a>
+        <a id="twitterShare" href="#" target="_blank">Twitter</a>
+        <button id="copyLink">Copy Link</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    <script>
+      fetch("/components/footer.html")
+        .then((response) => response.text())
+        .then((data) => {
+          document.getElementById("footer-placeholder").innerHTML = data;
+        });
+
+      // Share Button Function
+      const shareBtn = document.getElementById("shareBtn");
+      const shareOptions = document.getElementById("shareOptions");
+      shareBtn.addEventListener("click", () => {
+        shareOptions.style.display =
+          shareOptions.style.display === "flex" ? "none" : "flex";
+      });
+
+      const pageUrl = window.location.href;
+      document.getElementById("whatsappShare").href =
+        "https://wa.me/?text=" + encodeURIComponent(pageUrl);
+      document.getElementById("facebookShare").href =
+        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl);
+      document.getElementById("twitterShare").href =
+        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(pageUrl);
+      document.getElementById("copyLink").addEventListener("click", () => {
+        navigator.clipboard.writeText(pageUrl);
+        alert("Link copied!");
+      });
+    </script>
+
+    <script src="/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
